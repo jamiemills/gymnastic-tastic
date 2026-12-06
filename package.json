@@ -1,0 +1,35 @@
+{
+  "name": "gymnastic-tastic",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Gymnastic-tastic: a quiz-gated gymnastics meet with five apparatus and a global leaderboard",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node --watch server/server.ts --port 4320",
+    "dev:all": "node scripts/dev.mjs",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/server.ts --port 4320 --root dist",
+    "test": "node --test test/unit/*.test.ts test/server/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke.mjs",
+    "verify": "npm run typecheck && npm test && npm run build",
+    "smoke:meet": "node scripts/meet-smoke.mjs",
+    "smoke:gestures": "node scripts/gesture-smoke.mjs",
+    "smoke:pwa": "node scripts/pwa-smoke.mjs",
+    "smoke:layout": "node scripts/layout-smoke.mjs",
+    "smoke:wrong": "node scripts/wrong-smoke.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "smoke:tryout": "node scripts/tryout-smoke.mjs",
+    "smoke:anim": "node scripts/anim-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "playwright": "^1.65.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1"
+  }
+}

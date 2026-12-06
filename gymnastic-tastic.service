@@ -1,0 +1,17 @@
+[Unit]
+Description=Gymnastic-tastic game and leaderboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/jamiemills/code/projects/gynmastic-tastic
+Environment=GYM_DB=/home/jamiemills/.local/state/gymnastic-tastic/gym.db
+ExecStart=/usr/local/bin/node /home/jamiemills/code/projects/gynmastic-tastic/server/server.ts --port 4320 --root dist
+Restart=on-failure
+RestartSec=2
+StandardOutput=append:/home/jamiemills/.local/state/gymnastic-tastic/server.log
+StandardError=append:/home/jamiemills/.local/state/gymnastic-tastic/server.log
+
+[Install]
+WantedBy=default.target
